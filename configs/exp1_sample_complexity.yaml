@@ -1,0 +1,45 @@
+experiment_name: exp1_sample_complexity
+experiment_type: exp1_sample
+output_dir: results
+seeds: [42, 137, 2026]
+tokenizers:
+  - byte
+  - oracle
+  - bpe
+  - opaque_bpe
+  - ib_bpe
+  - lossy_bpe
+vocab_sizes: [1024]
+sample_sizes: [500, 1000, 2500, 5000, 10000, 25000, 50000]
+tokenizer_fit_size: 20000
+
+data:
+  dataset_type: synth_morph_ib
+  tasks: [comp_xor, morph_affix]
+  n_stems: 128
+  n_prefixes: 16
+  n_suffixes: 32
+  zipf_alpha: 1.1
+  label_noise: 0.02
+  val_size: 2000
+  test_size: 2000
+  ood_test_size: 2000
+  force_offline: true
+
+model:
+  tier: small
+  dropout: 0.1
+  embedding_type: standard
+
+train:
+  epochs: 15
+  batch_size: 64
+  lr: 6.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_ratio: 0.1
+  early_stopping_patience: 5
+  run_lm_bpb: false
+  compute_layerwise: false
+  bootstrap_samples: 1000
+  device: auto

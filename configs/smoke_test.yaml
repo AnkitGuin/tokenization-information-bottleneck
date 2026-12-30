@@ -1,0 +1,52 @@
+experiment_name: smoke_test
+experiment_type: smoke
+output_dir: results
+seeds: [42]
+tokenizers:
+  - byte
+  - oracle
+  - bpe
+  - wordpiece
+  - unigram
+  - opaque_bpe
+  - cognetta_dup
+  - cognetta_drop
+  - lossy_bpe
+  - ib_bpe
+vocab_sizes: [512]
+sample_sizes: [400, 1600]
+tokenizer_fit_size: 1200
+
+data:
+  dataset_type: synth_morph_ib
+  tasks: [comp_xor, long_agree]
+  n_stems: 32
+  n_prefixes: 8
+  n_suffixes: 16
+  zipf_alpha: 1.1
+  label_noise: 0.02
+  val_size: 300
+  test_size: 300
+  ood_test_size: 300
+  attractor_counts: [2, 6]
+  force_offline: true
+
+model:
+  tier: smoke
+  dropout: 0.1
+  embedding_type: standard
+  depth_sweep: [1, 2]
+
+train:
+  epochs: 8
+  batch_size: 64
+  lr: 1.5e-3
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_ratio: 0.1
+  early_stopping_patience: 4
+  run_lm_bpb: true
+  lm_epochs: 3
+  compute_layerwise: true
+  bootstrap_samples: 300
+  device: auto

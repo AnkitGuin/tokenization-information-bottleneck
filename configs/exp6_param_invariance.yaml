@@ -1,0 +1,43 @@
+experiment_name: exp6_param_invariance
+experiment_type: exp6_param
+output_dir: results
+seeds: [42, 137, 2026]
+tokenizers:
+  - byte
+  - bpe
+  - ib_bpe
+vocab_sizes: [261, 1024, 4096, 16384]
+sample_sizes: [5000]
+tokenizer_fit_size: 15000
+
+data:
+  dataset_type: mixed
+  tasks: [comp_xor, tr_morphology]
+  n_stems: 128
+  n_prefixes: 16
+  n_suffixes: 32
+  zipf_alpha: 1.1
+  label_noise: 0.02
+  val_size: 1500
+  test_size: 1500
+  ood_test_size: 1500
+  force_offline: true
+
+model:
+  tier: small
+  dropout: 0.1
+  embedding_type: constant_param
+  target_total_params: 2100000
+
+train:
+  epochs: 15
+  batch_size: 64
+  lr: 6.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_ratio: 0.1
+  early_stopping_patience: 5
+  run_lm_bpb: false
+  compute_layerwise: false
+  bootstrap_samples: 1000
+  device: auto

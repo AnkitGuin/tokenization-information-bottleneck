@@ -1,0 +1,22 @@
+# Local instructions
+/instructions.md
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local environments
+.venv/
+venv/
+.env
+
+# Generated experiment outputs
+/results/
+/results_smoke/
+/paper_artifacts/
+/paper_artifacts_smoke/

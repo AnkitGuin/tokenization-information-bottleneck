@@ -1,0 +1,45 @@
+experiment_name: exp5_real_multilingual
+experiment_type: exp5_real
+output_dir: results
+seeds: [42, 137, 2026]
+tokenizers:
+  - byte
+  - bpe
+  - wordpiece
+  - unigram
+  - cognetta_dup
+  - ib_bpe
+vocab_sizes: [1024, 4096, 8192]
+sample_sizes: [2000, 10000, 30000]
+tokenizer_fit_size: 20000
+
+data:
+  dataset_type: real_tasks
+  tasks:
+    - en_morphology
+    - tr_morphology
+    - de_compound
+    - agreement_attract
+    - arithmetic_carry
+  val_size: 1500
+  test_size: 1500
+  force_offline: true
+
+model:
+  tier: medium
+  dropout: 0.1
+  embedding_type: standard
+
+train:
+  epochs: 14
+  batch_size: 64
+  lr: 5.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_ratio: 0.1
+  early_stopping_patience: 4
+  run_lm_bpb: true
+  lm_epochs: 6
+  compute_layerwise: false
+  bootstrap_samples: 1000
+  device: auto

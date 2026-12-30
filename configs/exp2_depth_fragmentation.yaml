@@ -1,0 +1,48 @@
+experiment_name: exp2_depth_fragmentation
+experiment_type: exp2_depth
+output_dir: results
+seeds: [42, 137, 2026]
+tokenizers:
+  - byte
+  - bpe
+  - opaque_bpe
+  - oracle
+  - ib_bpe
+vocab_sizes: [512, 2048]
+sample_sizes: [15000]
+tokenizer_fit_size: 20000
+
+data:
+  dataset_type: synth_morph_ib
+  tasks: [long_agree, comp_xor]
+  n_stems: 128
+  n_prefixes: 16
+  n_suffixes: 32
+  zipf_alpha: 1.1
+  label_noise: 0.02
+  val_size: 2000
+  test_size: 2000
+  ood_test_size: 0
+  attractor_counts: [2, 6, 10]
+  force_offline: true
+
+model:
+  tier: small
+  d_model: 192
+  n_heads: 6
+  dropout: 0.1
+  embedding_type: standard
+  depth_sweep: [1, 2, 4, 6]
+
+train:
+  epochs: 15
+  batch_size: 64
+  lr: 6.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_ratio: 0.1
+  early_stopping_patience: 5
+  run_lm_bpb: false
+  compute_layerwise: true
+  bootstrap_samples: 1000
+  device: auto
